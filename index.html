@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة البشرية وأخطاء الذكاء الاصطناعي التوليدي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+        .tab-panel { display: none; }
+        .tab-panel.is-active { display: block; }
+        /* دعم التنقل بدون JS عبر :target */
+        body:has(.tab-panel:target) .tab-panel { display: none; }
+        .tab-panel:target { display: block; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <a href="#tab-home" onclick="return showSection('tab-home')" class="font-bold text-sm sm:text-base text-sky-300">
+                    المراجعة البشرية وAI
+                </a>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <a href="#tab-home" onclick="return showSection('tab-home')" class="nav-btn px-3 py-1.5 rounded-lg bg-sky-500 text-white font-bold">الرئيسية</a>
+                    <a href="#tab-student1" onclick="return showSection('tab-student1')" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold">مريم محمد جلال — توليد النصوص والهلوسة</a>
+                    <a href="#tab-student2" onclick="return showSection('tab-student2')" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</a>
+                    <a href="#tab-student3" onclick="return showSection('tab-student3')" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold">ملك رمضان — طرق المراجعة والاستخدام الآمن</a>
+                    <a href="#tab-student4" onclick="return showSection('tab-student4')" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold">ياسمين شريف — تحليل التجربة العملية</a>
+                    <a href="#tab-student5" onclick="return showSection('tab-student5')" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold">مريم محمود منصور — التقييم والحدود والاستطلاع</a>
+                </div>
+            </div>
+            <div class="bg-sky-950 text-sky-200 text-[11px] px-3 py-1 rounded text-center">
+                القسم الحالي: <strong id="current-section-label">الرئيسية</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- الرئيسية -->
+        <section id="tab-home" class="tab-panel is-active space-y-8">
+            <div class="rounded-3xl bg-slate-900 text-white p-8 text-center space-y-5">
+                <h2 class="text-3xl font-black">المراجعة البشرية وأخطاء الذكاء الاصطناعي التوليدي</h2>
+                <p class="text-slate-300">«إلى أيِّ مدى تُقلِّل المراجعة البشرية من الأخطاء («الهلوسة») في الأبحاث المدرسية؟»</p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <a href="#tab-student1" onclick="return showSection('tab-student1')" class="px-6 py-3 rounded-xl bg-sky-500 text-white font-bold">ابدأ استكشاف المشروع</a>
+                    <a href="#tab-student4" onclick="return showSection('tab-student4')" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold border border-slate-700">شاهد نتائج التجربة</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <a href="#tab-student1" onclick="return showSection('tab-student1')" class="block text-right bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-sky-400">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold mb-3">مريم محمد جلال — توليد النصوص والهلوسة</span>
+                    <h3 class="font-bold text-lg text-slate-900">كيف يُولِّد AI النصوص؟</h3>
+                    <p class="text-sm text-sky-600 font-bold mt-2">دخول القسم ←</p>
+                </a>
+
+                <a href="#tab-student2" onclick="return showSection('tab-student2')" class="block text-right bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-rose-400">
+                    <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-3">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</span>
+                    <h3 class="font-bold text-lg text-slate-900">أنواع الأخطاء والأمثلة</h3>
+                    <p class="text-sm text-rose-600 font-bold mt-2">دخول القسم ←</p>
+                </a>
+
+                <a href="#tab-student3" onclick="return showSection('tab-student3')" class="block text-right bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-emerald-400">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">ملك رمضان — طرق المراجعة والاستخدام الآمن</span>
+                    <h3 class="font-bold text-lg text-slate-900">طرق المراجعة البشرية</h3>
+                    <p class="text-sm text-emerald-600 font-bold mt-2">دخول القسم ←</p>
+                </a>
+
+                <a href="#tab-student4" onclick="return showSection('tab-student4')" class="block text-right bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3">ياسمين شريف — تحليل التجربة العملية</span>
+                    <h3 class="font-bold text-lg text-slate-900">تحليل تجربة عملية</h3>
+                    <p class="text-sm text-amber-600 font-bold mt-2">دخول القسم ←</p>
+                </a>
+
+                <a href="#tab-student5" onclick="return showSection('tab-student5')" class="block text-right bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-indigo-400">
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">مريم محمود منصور — التقييم والحدود والاستطلاع</span>
+                    <h3 class="font-bold text-lg text-slate-900">التقييم والحدود والاستطلاع</h3>
+                    <p class="text-sm text-indigo-600 font-bold mt-2">دخول القسم ←</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- قسم 1 -->
+        <section id="tab-student1" class="tab-panel bg-white rounded-3xl p-6 md:p-10 border border-slate-200 space-y-6">
+            <a href="#tab-home" onclick="return showSection('tab-home')" class="inline-block text-sm font-bold text-sky-600">← العودة للرئيسية</a>
+            <h2 class="text-2xl font-black">مريم محمد جلال — توليد النصوص والهلوسة</h2>
+            <p class="text-slate-600 leading-relaxed">تعتمد أدوات الذكاء الاصطناعي التوليدي على التنبؤ الإحصائي بالكلمة التالية، وقد تظهر الهلوسة عند غياب المعلومة أو غموض السؤال.</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <button type="button" onclick="setFlow(1)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-right font-bold">1. المدخلات</button>
+                <button type="button" onclick="setFlow(2)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-right font-bold">2. تحليل الأنماط</button>
+                <button type="button" onclick="setFlow(3)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-right font-bold">3. توليد النص</button>
+                <button type="button" onclick="setFlow(4)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white text-right font-bold">4. الهلوسة</button>
+            </div>
+            <div id="flow-box" class="p-5 rounded-2xl bg-slate-900 text-white text-sm">
+                اختر خطوة لعرض التفاصيل (لا توجد خطوة محددة افتراضياً عند فتح القسم).
+            </div>
+        </section>
+
+        <!-- قسم 2 -->
+        <section id="tab-student2" class="tab-panel bg-white rounded-3xl p-6 md:p-10 border border-slate-200 space-y-6">
+            <a href="#tab-home" onclick="return showSection('tab-home')" class="inline-block text-sm font-bold text-rose-600">← العودة للرئيسية</a>
+            <h2 class="text-2xl font-black">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</h2>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pr-5">
+                <li><strong>معلومة خاطئة:</strong> نسب العالم أحمد زويل لجائزة نوبل في الفيزياء بدل الكيمياء.</li>
+                <li><strong>مصدر مختلق:</strong> ذكر كتاب أو دراسة غير موجودة في الفهارس العلمية.</li>
+                <li><strong>رقم/تاريخ غير صحيح:</strong> الخلط بين سنة حفر قناة السويس (1859م) وافتتاحها (1869م).</li>
+            </ul>
+        </section>
+
+        <!-- قسم 3 -->
+        <section id="tab-student3" class="tab-panel bg-white rounded-3xl p-6 md:p-10 border border-slate-200 space-y-6">
+            <a href="#tab-home" onclick="return showSection('tab-home')" class="inline-block text-sm font-bold text-emerald-600">← العودة للرئيسية</a>
+            <h2 class="text-2xl font-black">ملك رمضان — طرق المراجعة والاستخدام الآمن</h2>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pr-5">
+                <li>مقارنة المعلومة بمصدرين موثوقين على الأقل.</li>
+                <li>فحص وجود المصدر الفعلي والرابط والمؤلف.</li>
+                <li>تقييم الحداثة والحيادية وعدم إدخال بيانات شخصية.</li>
+            </ul>
+        </section>
+
+        <!-- قسم 4 -->
+        <section id="tab-student4" class="tab-panel bg-white rounded-3xl p-6 md:p-10 border border-slate-200 space-y-6">
+            <a href="#tab-home" onclick="return showSection('tab-home')" class="inline-block text-sm font-bold text-amber-600">← العودة للرئيسية</a>
+            <h2 class="text-2xl font-black">ياسمين شريف — تحليل التجربة العملية</h2>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                    <div class="text-xs text-rose-700 font-bold">قبل المراجعة</div>
+                    <div class="text-2xl font-black text-rose-600">50%</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-xs text-emerald-700 font-bold">بعد المراجعة</div>
+                    <div class="text-2xl font-black text-emerald-600">10%</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                    <div class="text-xs text-sky-700 font-bold">نسبة التحسن</div>
+                    <div class="text-2xl font-black text-sky-600">80%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم 5 -->
+        <section id="tab-student5" class="tab-panel bg-white rounded-3xl p-6 md:p-10 border border-slate-200 space-y-6">
+            <a href="#tab-home" onclick="return showSection('tab-home')" class="inline-block text-sm font-bold text-indigo-600">← العودة للرئيسية</a>
+            <h2 class="text-2xl font-black">مريم محمود منصور — التقييم والحدود والاستطلاع</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+                الحدود: الوقت والجهد، قلّة خبرة الطالب، والأخطاء المقنعة لغوياً. الخلاصة: تقلِّل المراجعة البشرية الهلوسة بنسبة 80%–100% عند التحقُّق المنهجي.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        var labels = {
+            'tab-home': 'الرئيسية',
+            'tab-student1': 'مريم محمد جلال — توليد النصوص والهلوسة',
+            'tab-student2': 'ريتاج محسن فكري — أنواع الأخطاء والأمثلة',
+            'tab-student3': 'ملك رمضان — طرق المراجعة والاستخدام الآمن',
+            'tab-student4': 'ياسمين شريف — تحليل التجربة العملية',
+            'tab-student5': 'مريم محمود منصور — التقييم والحدود والاستطلاع'
+        };
+
+        function showSection(id) {
+            var panels = document.querySelectorAll('.tab-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('is-active');
+            }
+            var target = document.getElementById(id);
+            if (target) target.classList.add('is-active');
+
+            var lbl = document.getElementById('current-section-label');
+            if (lbl && labels[id]) lbl.textContent = labels[id];
+
+            var btns = document.querySelectorAll('.nav-btn');
+            for (var j = 0; j < btns.length; j++) {
+                var isMatch = btns[j].getAttribute('href') === '#' + id;
+                btns[j].className = isMatch
+                    ? 'nav-btn px-3 py-1.5 rounded-lg bg-sky-500 text-white font-bold'
+                    : 'nav-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold';
+            }
+            window.scrollTo(0, 0);
+            return false;
+        }
+
+        function setFlow(n) {
+            var map = {
+                1: 'المدخلات: صياغة السؤال بوضوح تقلل احتمالية الهلوسة.',
+                2: 'تحليل الأنماط: حساب الكلمات الأكثر احتمالاً إحصائياً بدون تحقق ذاتي.',
+                3: 'توليد النص: صياغة متماسكة ومقنعة لغوياً.',
+                4: 'الهلوسة: تخمين يبدو صحيحاً عند غياب الحقيقة.'
+            };
+            var box = document.getElementById('flow-box');
+            if (box && map[n]) box.textContent = map[n];
+        }
+    </script>
+</body>
+</html>
