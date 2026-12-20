@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة البشرية وأخطاء الذكاء الاصطناعي التوليدي</title>
+    <!-- خط القاهرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#020617',
+                        },
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+        .section-fade {
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            background-color: #0ea5e9;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+        .highlight-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-bottom: 2px dashed #ef4444;
+            padding: 0 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .highlight-error:hover {
+            background-color: #fecaca;
+        }
+        .highlight-fixed {
+            background-color: #dcfce7;
+            color: #166534;
+            border-bottom: 2px solid #22c55e;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- الشعار والعنوان -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-sm md:text-base font-bold leading-tight text-white">المراجعة البشرية وAI</h1>
+                        <p class="text-[11px] text-sky-300">المشروع الرابع • الدرس 1-3</p>
+                    </div>
+                </div>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-1.5 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700/50">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-link active px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">الرئيسية</button>
+                    <button onclick="switchTab('student1')" data-tab="student1" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">مريم محمد جلال — توليد النصوص والهلوسة</button>
+                    <button onclick="switchTab('student2')" data-tab="student2" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</button>
+                    <button onclick="switchTab('student3')" data-tab="student3" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">ملك رمضان — طرق المراجعة والاستخدام الآمن</button>
+                    <button onclick="switchTab('student4')" data-tab="student4" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">ياسمين شريف — تحليل التجربة العملية</button>
+                    <button onclick="switchTab('student5')" data-tab="student5" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-slate-700">مريم محمود منصور — التقييم والحدود والاستطلاع</button>
+                </nav>
+
+                <!-- زر القائمة للجوال -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-200 hover:text-white hover:bg-slate-700 transition">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1.5 shadow-xl">
+            <button onclick="switchTab('home'); toggleMobileMenu()" data-tab-mobile="home" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500 text-white">الرئيسية</button>
+            <button onclick="switchTab('student1'); toggleMobileMenu()" data-tab-mobile="student1" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">مريم محمد جلال — توليد النصوص والهلوسة</button>
+            <button onclick="switchTab('student2'); toggleMobileMenu()" data-tab-mobile="student2" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</button>
+            <button onclick="switchTab('student3'); toggleMobileMenu()" data-tab-mobile="student3" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">ملك رمضان — طرق المراجعة والاستخدام الآمن</button>
+            <button onclick="switchTab('student4'); toggleMobileMenu()" data-tab-mobile="student4" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">ياسمين شريف — تحليل التجربة العملية</button>
+            <button onclick="switchTab('student5'); toggleMobileMenu()" data-tab-mobile="student5" class="w-full text-right px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-800">مريم محمود منصور — التقييم والحدود والاستطلاع</button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 min-h-[calc(100vh-160px)]">
+
+        <!-- ===================================================== -->
+        <!-- 1. الصفحة الرئيسية (المقدمة) -->
+        <!-- ===================================================== -->
+        <section id="tab-home" class="tab-content section-fade space-y-10">
+            <!-- البانر الرئيسي -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-8 md:p-14 shadow-2xl border border-slate-800">
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-sky-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight">
+                        المراجعة البشرية وأخطاء <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-300 to-blue-400">الذكاء الاصطناعي التوليدي</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-slate-300 font-medium">
+                        تقييم أثر التحقق من المعلومات في الأبحاث المدرسية
+                    </p>
+
+                    <!-- بطاقة السؤال الرئيس -->
+                    <div class="mt-8 p-6 md:p-8 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-right shadow-xl">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                                <i data-lucide="help-circle" class="w-7 h-7"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">السؤال الرئيس للمشروع</span>
+                                <p class="text-base md:text-lg font-bold leading-relaxed text-white">
+                                    "إلى أي مدى تقلل المراجعة البشرية (التحقق من المصادر والمعلومات) من الأخطاء («الهلوسة») في المعلومات التي تولّدها أداة ذكاء اصطناعي توليدي عند استخدامها في كتابة بحث مدرسي؟"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap justify-center gap-4">
+                        <button onclick="switchTab('student1')" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold shadow-lg shadow-sky-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <span>ابدأ استكشاف المشروع</span>
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="switchTab('student4')" class="px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-700 transition flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-sky-400"></i>
+                            <span>شاهد نتائج التجربة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقات الأقسام الخمسة -->
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">أقسام البحث وأدوار الفريق</h3>
+                        <p class="text-slate-500 text-sm mt-1">اختر أي قسم للانتقال المباشر إلى المحتوى التفاعلي الخاص به</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- بطاقة مريم محمد جلال -->
+                    <div onclick="switchTab('student1')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold border border-sky-100">مريم محمد جلال — توليد النصوص والهلوسة</span>
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-sky-600 transition">كيف يولّد AI النصوص؟</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">شرح مبسّط لآلية عمل نماذج اللغة الكبيرة، والتنبؤ الاحتمالي بالكلمات، وأسباب حدوث ظاهرة «الهلوسة».</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sky-600 font-bold text-sm">
+                            <span>دخول القسم</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 transform group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة ريتاج محسن فكري -->
+                    <div onclick="switchTab('student2')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-rose-300 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-100">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</span>
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-rose-600 transition">أنواع الأخطاء والأمثلة</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">تصنيف الأخطاء الشائعة مع جدول تفاعلي يوثّق 4 أمثلة حقيقية من أبحاث مدرسية وإمكانية الفلترة.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-rose-600 font-bold text-sm">
+                            <span>دخول القسم</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 transform group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة ملك رمضان -->
+                    <div onclick="switchTab('student3')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100">ملك رمضان — طرق المراجعة والاستخدام الآمن</span>
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition">
+                                    <i data-lucide="search-check" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition">طرق المراجعة البشرية</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">دليل عملي خطوة بخطوة للتحقق من المعلومات والمصادر مع قائمة احتياطات الاستخدام الآمن.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-emerald-600 font-bold text-sm">
+                            <span>دخول القسم</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 transform group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة ياسمين شريف -->
+                    <div onclick="switchTab('student4')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-amber-300 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-100">ياسمين شريف — تحليل التجربة العملية</span>
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                                    <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition">تحليل تجربة عملية</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">قياس نسبة الأخطاء قبل وبعد المراجعة البشرية مع قائمة تحقق تفاعلية ورسم بياني مقارن.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-amber-600 font-bold text-sm">
+                            <span>دخول القسم</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 transform group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة مريم محمود منصور -->
+                    <div onclick="switchTab('student5')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 hover:border-indigo-300 transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">مريم محمود منصور — التقييم والحدود والاستطلاع</span>
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition">
+                                    <i data-lucide="scale" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition">التقييم، والحدود، والخلاصة، واستطلاع الرأي</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">تقييم متوازن لحدود المراجعة البشرية، والإجابة المباشرة عن السؤال الرئيس، واستطلاع رأي إلكتروني مباشر يعرض النتائج برسوم بيانية فورية لقياس عادات الطلاب.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-indigo-600 font-bold text-sm">
+                            <span>دخول القسم والمشاركة في الاستطلاع</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 transform group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 2. قسم مريم محمد جلال — توليد النصوص والهلوسة -->
+        <!-- ===================================================== -->
+        <section id="tab-student1" class="tab-content hidden section-fade space-y-8">
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">مريم محمد جلال — توليد النصوص والهلوسة</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-sm text-slate-500 font-semibold">الفهم التقني المبسّط</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-4">كيف يولّد الذكاء الاصطناعي النصوص، ولماذا تحدث «الهلوسة»؟</h2>
+                <p class="text-slate-600 leading-relaxed max-w-4xl">
+                    تعتمد أدوات الذكاء الاصطناعي التوليدي (مثل النماذج اللغوية الكبيرة) على <strong>التنبؤ الإحصائي</strong> بالكلمة التالية بناءً على الأنماط التي تدرّبت عليها من مليارات النصوص. فهي لا «تفهم» المعنى الحقيقي ولا «تتحقق» من صحة الحقيقة كما يفعل الإنسان، بل ترتّب الكلمات الأكثر احتمالاً لتكوين جملة سليمة لغوياً.
+                </p>
+
+                <!-- مخطط الخطوات التفاعلي -->
+                <div class="mt-10">
+                    <h3 class="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
+                        <i data-lucide="workflow" class="w-5 h-5 text-sky-600"></i>
+                        رحلة توليد الإجابة (اضغط على أي خطوة لعرض التفاصيل)
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                        <button onclick="showFlowDetail(1)" id="flow-btn-1" class="flow-btn text-right p-5 rounded-2xl border-2 border-sky-500 bg-sky-50 transition-all shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-8 h-8 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                                <i data-lucide="message-square" class="w-5 h-5 text-sky-600"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">المدخلات (السؤال)</h4>
+                            <p class="text-xs text-slate-600 mt-1">كتابة الطالب لسؤال أو طلب بحث مدرسي</p>
+                        </button>
+
+                        <button onclick="showFlowDetail(2)" id="flow-btn-2" class="flow-btn text-right p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm">2</span>
+                                <i data-lucide="brain-circuit" class="w-5 h-5 text-slate-500"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">تحليل الأنماط والاحتمالات</h4>
+                            <p class="text-xs text-slate-600 mt-1">حساب الكلمات الأقرب ارتباطاً إحصائياً</p>
+                        </button>
+
+                        <button onclick="showFlowDetail(3)" id="flow-btn-3" class="flow-btn text-right p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm">3</span>
+                                <i data-lucide="file-text" class="w-5 h-5 text-slate-500"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">توليد النص</h4>
+                            <p class="text-xs text-slate-600 mt-1">تركيب جمل متماسكة ومقنعة لغوياً</p>
+                        </button>
+
+                        <button onclick="showFlowDetail(4)" id="flow-btn-4" class="flow-btn text-right p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-300 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center text-sm">4</span>
+                                <i data-lucide="alert-octagon" class="w-5 h-5 text-rose-500"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">احتمالية «الهلوسة»</h4>
+                            <p class="text-xs text-slate-600 mt-1">ظهور خطأ علمي بصياغة واثقة جداً</p>
+                        </button>
+                    </div>
+
+                    <!-- صندوق الشرح التفاعلي -->
+                    <div id="flow-detail-box" class="mt-5 p-6 rounded-2xl bg-slate-900 text-white shadow-inner flex flex-col md:flex-row items-start md:items-center gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                            <i data-lucide="info" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h5 id="flow-detail-title" class="font-bold text-sky-300 text-base">الخطوة 1: المدخلات (Prompt)</h5>
+                            <p id="flow-detail-desc" class="text-sm text-slate-300 mt-1 leading-relaxed">
+                                يقوم النموذج بتحويل كلمات سؤالك إلى رموز رقمية (Tokens). إذا كان السؤال غامضاً أو غير محدد (مثل: «تحدّث عن التاريخ القديم»)، تزداد احتمالية خروج الإجابة عن الدقة العلمية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أسباب الهلوسة -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">1. فجوات البيانات</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">قد لا تتوافر للنموذج معلومات كافية عن موضوع مدرسي حديث أو تخصص دقيق، فيلجأ للتخمين لسدّ الفجوة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">2. صياغة السؤال بغموض</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">الأسئلة المفتوحة أو غير الواضحة تدفع الذكاء الاصطناعي لافتراض سياق غير مقصود وإنتاج معلومات غير دقيقة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">3. التحيّز الإحصائي</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">يتأثر النموذج بالمعلومات الأكثر تكراراً على الإنترنت حتى لو كانت شائعات أو أخطاء تاريخية منتشرة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">4. الميل للإقناع اللغوي</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">تُدرَّب الأداة لتكون «مفيدة ومقنعة»، لذلك تكتب إجابة بأسلوب واثق وأكاديمي حتى عندما تكون المعلومة خاطئة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. قسم ريتاج محسن فكري — أنواع الأخطاء والأمثلة -->
+        <!-- ===================================================== -->
+        <section id="tab-student2" class="tab-content hidden section-fade space-y-8">
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">ريتاج محسن فكري — أنواع الأخطاء والأمثلة</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-sm text-slate-500 font-semibold">توثيق وتحليل الأخطاء الشائعة</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-6">أنواع الأخطاء الشائعة وجدول الأمثلة الموثقة</h2>
+
+                <!-- بطاقات الأنواع الثلاثة -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                    <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-9 h-9 rounded-lg bg-rose-500 text-white flex items-center justify-center">
+                                <i data-lucide="x-circle" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-rose-900">1. معلومة خاطئة</h3>
+                        </div>
+                        <p class="text-sm text-rose-800/80 leading-relaxed">تقديم حقيقة علمية أو تاريخية غير صحيحة، أو الخلط بين حدثين أو شخصيتين بشكل يبدو منطقياً.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center">
+                                <i data-lucide="book-x" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-amber-900">2. مصدر مختلق</h3>
+                        </div>
+                        <p class="text-sm text-amber-800/80 leading-relaxed">اختلاق أسماء كتب أو دراسات علمية أو روابط إلكترونية أو مؤلفين لا وجود لهم في الواقع.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center">
+                                <i data-lucide="calendar-x" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-sky-900">3. رقم أو تاريخ غير صحيح</h3>
+                        </div>
+                        <p class="text-sm text-sky-800/80 leading-relaxed">إعطاء تواريخ خاطئة لأحداث مهمة، أو إحصاءات وأرقام ونسب علمية غير دقيقة أو قديمة.</p>
+                    </div>
+                </div>
+
+                <!-- أزرار الفلترة -->
+                
